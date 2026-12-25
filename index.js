@@ -3,13 +3,13 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 const {z} = require("zod");
 const { UserModel, TodoModel } = require("./db");
-const { auth, JWT_SECRET } = require("./authentication");
+const { auth, secret } = require("./authentication");
 const app = express();
-
+const mongoose = require("mongoose")
 app.use(express.json());
 app.post("/signup", async function (req, res) {
   const validation = z.object({
-    email:z.string().email(),
+    email:z.email(),
     password:z.string(),
     name:z.string()
   })
@@ -48,14 +48,14 @@ app.post("/signin", async function (req, res) {
     })
     return
   }
-  const decodedpassword = await  bcrypt.compare(password,user.password);
+  const decodedpassword = await bcrypt.compare(password,user.password);
   console.log(user);
   if (decodedpassword) {
     const token = jwt.sign(
       {
         id: user._id.toString(),
       },
-      JWT_SECRET,
+      secret,
     );
     res.send({
       token: token,

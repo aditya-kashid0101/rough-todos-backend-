@@ -1,5 +1,8 @@
+require("dotenv").config();
 const mongoose = require("mongoose");
-mongoose.connect("").then(() => console.log("Connected!"));
+mongoose
+  .connect(process.env.DATABASE_URL)
+  .then(() => console.log("Connected!"));
 const Schema = mongoose.Schema;
 const ObjectId = mongoose.ObjectId;
 const User = new Schema({

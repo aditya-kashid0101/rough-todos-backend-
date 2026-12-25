@@ -1,9 +1,10 @@
+require("dotenv").config();
 const jwt = require("jsonwebtoken");
-const JWT_SECRET = "dont tell anyone about this one";
+const secret = process.env.JWT_SECRET;
 
 function auth(req, res, next) {
   const token = req.headers.token;
-  const decoded = jwt.verify(token, JWT_SECRET);
+  const decoded = jwt.verify(token, secret);
   if (decoded) {
     req.userId = decoded.id;
     next();
@@ -14,6 +15,6 @@ function auth(req, res, next) {
   }
 }
 module.exports = {
-    auth,
-    JWT_SECRET
-}
+  auth,
+  secret,
+};
